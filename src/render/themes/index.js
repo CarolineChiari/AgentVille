@@ -27,6 +27,7 @@ import { independenceDay } from './independence-day/index.js'
 import { newYearsEve } from './new-years-eve/index.js'
 import { holi } from './holi/index.js'
 import { laborDay } from './labor-day/index.js'
+import { pride } from './pride/index.js'
 
 /**
  * @typedef {object} ThemePack
@@ -81,7 +82,7 @@ export const village = {
 }
 
 /** @type {Record<string, ThemePack>} */
-export const PACKS = { village, construction, elvish, halloween, seaside, farm, thanksgiving, easter, 'new-years-eve': newYearsEve, 'independence-day': independenceDay, holi, eid, hanukkah, christmas, 'lunar-new-year': lunarNewYear, 'neon-city': neonCity, diwali, 'labor-day': laborDay, 'space-colony': spaceColony }
+export const PACKS = { village, construction, elvish, halloween, seaside, farm, thanksgiving, easter, 'new-years-eve': newYearsEve, 'independence-day': independenceDay, holi, eid, hanukkah, christmas, 'lunar-new-year': lunarNewYear, 'neon-city': neonCity, diwali, 'labor-day': laborDay, 'space-colony': spaceColony, pride }
 
 /** A theme's pack; the village's for a theme with none. */
 export const packFor = (id) => PACKS[id] || village

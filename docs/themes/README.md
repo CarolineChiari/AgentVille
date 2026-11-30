@@ -495,3 +495,37 @@ greenhouse panels · five families of paint.
 **Finished work**: a **beacon or crystal sample** in the **sample bay** (◈), one shape per kind of work; an
 open PR's is not lit yet.
 **Rooms**: a dome lounge, an ore bay, a grow lab, mission control and a research lab.
+
+## Pride · `pride`
+
+A parade through the village: rainbow bunting on the fences, a rainbow crosswalk painted across the
+streets here and there, a stage under a rainbow arch, and flags on every building. Each folder flies
+its own flag, in its real colours and stripe order, on its walls, its banners and its stage, and
+paints its roofs and doors in that flag's colours, so the village is a whole community. Fences
+aren't told which folder they belong to, so they fly the rainbow, which belongs to everybody. It
+follows the calendar through Pride month: June, from the 1st to the 27th (local Pride dates vary;
+the Fourth of July's window opens on the 28th). The villagers keep their everyday clothes, and the
+landmarks stay the village's.
+
+| Sub-theme | `id` | |
+| --- | --- | --- |
+| Progress pride | `progress` | The rainbow with the chevron at its hoist on every pole, and the parade coming down main street |
+| Transgender | `transgender` | Light blue, pink and white on every porch, and a picnic on the lawn |
+| Bisexual | `bisexual` | Magenta, lavender and blue bunting over brick fronts |
+| Lesbian | `lesbian` | Orange, white and pink down a boardwalk by the water |
+| Nonbinary | `nonbinary` | Yellow, white, purple and black flying over stucco and stone |
+| Pansexual | `pansexual` | Pink, yellow and blue, the brightest street on the parade route |
+| Asexual | `asexual` | Black, grey, white and purple over a quiet garden of stone and lawn |
+| Intersex | `intersex` | A purple ring on yellow at every door, on the plaza by the stage |
+
+**Built from** — fences: flagposts, rainbow bunting, a ribboned rail, a white picket ·
+ground: a lawn trodden with confetti, a mown lawn, a boardwalk, plaza paving · walls: clapboard,
+brick, painted boards, stucco, fieldstone · a family of paint per flag.
+**Buildings**: a townhouse with its flag between the upper windows, a cottage, a café with cupcakes
+in the window, a community hall with the flag as a banner over its doors, and a stage under a rainbow arch.
+**Finished work**: a small **flag** planted in the **flag row** (♥), one shape per kind of work — a
+plain flag for a bug fix, a swallowtail for a feature, a pennant for a refactor, a banner for docs,
+a trio of hand flags for tests, bunting for design, a windsock for infrastructure, a square flag for
+data, a streamer for performance, a heart flag for a review, a balloon for research. An open PR's
+is still furled round its pole, in grey.
+**Rooms**: a porch parlour, a corner café, a community centre and a dressing room.
