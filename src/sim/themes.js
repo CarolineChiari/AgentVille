@@ -693,6 +693,44 @@ export const THEMES = {
       },
     },
   },
+  pride: {
+    label: 'Pride',
+    spotlights: [{ id: 'flag', label: 'Rainbow flag' }, { id: 'heart', label: 'Rainbow heart' }, { id: 'rainbow', label: 'Rainbow' }, { id: 'balloons', label: 'Balloons' }, { id: 'megaphone', label: 'Megaphone' }],
+    dims: {
+      // Flagpoles with a rope strung between, rails hung with rainbow bunting, a rail tied with
+      // ribbons, and a white picket with a ribbon along its top.
+      fence: ['flagposts', 'bunting', 'ribbons', 'picket'],
+      yard: ['confetti', 'lawn', 'boardwalk', 'plaza'],
+      wall: ['clapboard', 'brick', 'painted', 'stucco', 'fieldstone'],
+      // Paint for the roofs, doors and awnings: one family per flag, so a folder's buildings are
+      // painted in its own flag's colours and fly it (FLAGS in the pack's buildings, in this order).
+      roofs: 8,
+    },
+    // One per flag: each folder flies its own, so the village is a whole community.
+    subthemes: [
+      { id: 'progress', label: 'Progress pride', blurb: 'The rainbow with the chevron at its hoist on every pole, and the parade coming down main street', fence: ['flagposts', 'bunting'], yard: ['plaza', 'confetti'], wall: ['brick', 'painted'], roofs: [0] },
+      { id: 'transgender', label: 'Transgender', blurb: 'Light blue, pink and white on every porch, and a picnic on the lawn', fence: ['picket', 'ribbons'], yard: ['lawn', 'confetti'], wall: ['clapboard', 'stucco'], roofs: [1] },
+      { id: 'bisexual', label: 'Bisexual', blurb: 'Magenta, lavender and blue bunting over brick fronts', fence: ['bunting', 'flagposts'], yard: ['plaza', 'lawn'], wall: ['brick', 'clapboard'], roofs: [2] },
+      { id: 'lesbian', label: 'Lesbian', blurb: 'Orange, white and pink down a boardwalk by the water', fence: ['ribbons', 'bunting'], yard: ['boardwalk', 'confetti'], wall: ['painted', 'fieldstone'], roofs: [3] },
+      { id: 'nonbinary', label: 'Nonbinary', blurb: 'Yellow, white, purple and black flying over stucco and stone', fence: ['flagposts', 'ribbons'], yard: ['confetti', 'plaza'], wall: ['stucco', 'fieldstone'], roofs: [4] },
+      { id: 'pansexual', label: 'Pansexual', blurb: 'Pink, yellow and blue, the brightest street on the parade route', fence: ['bunting', 'picket'], yard: ['confetti', 'lawn'], wall: ['painted', 'clapboard'], roofs: [5] },
+      { id: 'asexual', label: 'Asexual', blurb: 'Black, grey, white and purple over a quiet garden of stone and lawn', fence: ['picket', 'flagposts'], yard: ['lawn', 'boardwalk'], wall: ['fieldstone', 'stucco'], roofs: [6] },
+      { id: 'intersex', label: 'Intersex', blurb: 'A purple ring on yellow at every door, on the plaza by the stage', fence: ['ribbons', 'picket'], yard: ['plaza', 'boardwalk'], wall: ['stucco', 'brick'], roofs: [7] },
+    ],
+    auto: ['progress', 'transgender', 'bisexual', 'lesbian', 'nonbinary', 'pansexual', 'asexual', 'intersex'],
+    // Finished work is a small flag planted in rows, as the construction site plants survey flags:
+    // each kind of work its own shape of flag, in the pull request's colour. An open PR's is still
+    // furled: the same flag in grey. The glyph is a heart, which none of the other themes' glyphs
+    // (✿ ⚐ ✦ ☻ ❂ ♣ ❧ ⚘ ✶ ★ ✺ ☼ ❂ ❄ ❖ ◈ ☀ ⚒ or the open issues' ⚑) is.
+    finished: {
+      one: 'flag', many: 'flags', place: 'flag row', glyph: '\u2665', grow: 'Plant pride flags for pull requests',
+      names: {
+        fix: 'Flag', feature: 'Swallowtail', refactor: 'Pennant', docs: 'Banner', test: 'Flag trio',
+        ui: 'Bunting', infra: 'Windsock', data: 'Square flag', perf: 'Streamer', review: 'Heart flag',
+        research: 'Balloon', misc: 'Pinwheel',
+      },
+    },
+  },
 }
 
 export const THEME_IDS = Object.keys(THEMES)

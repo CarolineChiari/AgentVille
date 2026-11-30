@@ -1404,6 +1404,85 @@ export const PALETTE = {
   neonRed: '#ff4a4a',
   neonRedDim: '#6a1f1f',
   neonGlass: '#16203a',
+
+  // ---------- the Pride theme (src/render/themes/pride/) ----------
+  // The flags, in their own colours and stripe order. The rainbow (six stripes, red at the top)
+  // and the progress chevron at its hoist (white, pink, light blue, brown, black, from the hoist out).
+  prideRed: '#e40303',
+  prideOrange: '#ff8c00',
+  prideYellow: '#ffed00',
+  prideGreen: '#008026',
+  prideBlue: '#24408e',
+  prideViolet: '#732982',
+  prideWhite: '#ffffff',
+  prideBlack: '#1a1a1a',
+  chevronBrown: '#613915',
+  // Transgender: light blue, pink, white, pink, light blue.
+  transBlue: '#5bcefa',
+  transPink: '#f5a9b8',
+  // Bisexual: magenta, lavender, royal blue, the outer two twice as deep as the middle.
+  biMagenta: '#d60270',
+  biLavender: '#9b4f96',
+  biBlue: '#0038a8',
+  // Lesbian (the five-stripe community flag): dark orange, orange, white, pink, raspberry.
+  lesbianOrange: '#d52d00',
+  lesbianTangerine: '#ff9a56',
+  lesbianPink: '#d362a4',
+  lesbianRaspberry: '#a30262',
+  // Nonbinary: yellow, white, purple, black.
+  nbYellow: '#fcf434',
+  nbPurple: '#9c59d1',
+  nbBlack: '#2c2c2c',
+  // Pansexual: pink, yellow, blue.
+  panPink: '#ff218c',
+  panYellow: '#ffd800',
+  panBlue: '#21b1ff',
+  // Asexual: black, grey, white, purple.
+  aceGrey: '#a3a3a3',
+  acePurple: '#800080',
+  // Intersex: a purple ring on yellow.
+  intersexYellow: '#ffd700',
+  intersexPurple: '#7902aa',
+  // Paint for the roofs, doors and awnings, one family of three per flag and so per sub-theme, in
+  // the flag's colours softened to paint (PAINT_FAMILIES in pride/buildings.js indexes these).
+  pridePaint: [
+    '#b8433a', '#3d5a9e', '#7a4a8c', // progress pride: rainbow red, blue, violet
+    '#6fb9dc', '#e59aaa', '#4f9cc4', // transgender
+    '#b0306e', '#7f4f86', '#2f4f9a', // bisexual
+    '#c0502a', '#e08a5a', '#b05a8e', // lesbian
+    '#d8cc3a', '#8a5cb8', '#3a3a40', // nonbinary
+    '#e0408a', '#e6c43a', '#3a9ed8', // pansexual
+    '#3a3a3e', '#8e8e94', '#6e2a72', // asexual
+    '#e0be2e', '#6c1e94', '#b89a22', // intersex
+  ],
+  // The cream every trim, sill and window frame is painted.
+  prideTrim: '#f6f2ea',
+  prideTrimDark: '#d4cec2',
+  // Stucco walls, washed pale.
+  stucco: '#ead9c6',
+  stuccoDark: '#cdbba6',
+  stuccoLight: '#f6ebdd',
+  // Ground by yard tone: a lawn trodden with confetti, a mown park lawn, a boardwalk by the water
+  // and plaza paving. Each is base, shade, light and deepest; then the same in a dry patch and in a
+  // lush one, one for one (see src/render/ground.js). Only the ground is drawn in these.
+  prideGround: [
+    ['#6b9e4c', '#58893c', '#83b663', '#456d31'],
+    ['#79b957', '#66a646', '#8fcd6e', '#518d38'],
+    ['#b59a72', '#9c825d', '#cab188', '#816a48'],
+    ['#c4bfb6', '#aaa59c', '#d9d4cb', '#8f8a82'],
+  ],
+  prideGroundSunny: [
+    ['#79a74b', '#649338', '#91c05f', '#4e792d'],
+    ['#88c354', '#73b041', '#a0d769', '#5b9834'],
+    ['#bfa371', '#a68b5c', '#d4ba87', '#8a7247'],
+    ['#ccc6b3', '#b2ac99', '#e1dbc8', '#97917f'],
+  ],
+  prideGroundLush: [
+    ['#5f964b', '#4c8139', '#74ab61', '#3b6830'],
+    ['#6cb059', '#5a9c47', '#82c370', '#47843c'],
+    ['#ab9a7b', '#928266', '#c0af90', '#786953'],
+    ['#b7bcb5', '#9da29b', '#ccd1ca', '#828780'],
+  ],
 }
 
 /** One per plot, picked by a hash of its name with collisions stepped past. */

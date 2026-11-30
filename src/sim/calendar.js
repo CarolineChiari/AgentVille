@@ -58,6 +58,10 @@ export const HOLIDAYS = [
   { id: 'labor-day', label: 'Labor Day', theme: 'labor-day', on: (y) => nthWeekday(y, 9, 1, 1), lead: 6, tail: 1, def: true },
   // The last week of the year, through New Year's Day, which is in the next year's window.
   { id: 'new-years-eve', label: "New Year's Eve", theme: 'new-years-eve', on: (y) => dayOf(y, 12, 31), lead: 5, tail: 1, def: true },
+  // Pride month: June, from the 1st to the 27th. Local Pride dates vary, so this is the month
+  // rather than any one city's parade. It stops on the 27th because the Fourth of July's window
+  // opens on the 28th, and two windows never share a day's theme.
+  { id: 'pride', label: 'Pride month', theme: 'pride', on: (y) => dayOf(y, 6, 27), lead: 26, tail: 0, def: true },
 ]
 
 /** Whether a settings value names a holiday that exists. */
