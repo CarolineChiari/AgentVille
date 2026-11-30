@@ -37,10 +37,23 @@ const CHEVRON_SMALL = [P.transPink, P.transBlue, P.prideBlack]
 
 export const flagOf = (i) => FLAGS[Math.abs(Math.floor(i || 0)) % FLAGS.length]
 
+/** How many rows of stripes a flag's weights add up to: one row each for the thinnest. */
+const weightOf = (flag) => flag.stripes.reduce((n, [, w]) => n + w, 0)
+
+/**
+ * How many rows flag `i` is drawn in when asked for `h`: a whole multiple of its stripes' weights,
+ * so every stripe shows and keeps its proportion (the bisexual flag's 2:1:2). Too few rows and a
+ * stripe would vanish (three rows of the transgender flag lose both pinks), so a small flag grows
+ * down to one row per weight; a deeper one is cut to the multiple that fits.
+ */
+export function rowsOf(i, h) {
+  const total = weightOf(flagOf(i))
+  return total * Math.max(1, Math.floor(h / total))
+}
+
 /** The stripe colour of row `r` of `h` rows, honouring each stripe's weight. */
 function stripeAt(flag, r, h) {
-  const total = flag.stripes.reduce((n, [, w]) => n + w, 0)
-  let at = ((r + 0.5) / h) * total
+  let at = Math.floor((r * weightOf(flag)) / h)
   for (const [c, w] of flag.stripes) {
     if (at < w) return c
     at -= w
@@ -49,11 +62,16 @@ function stripeAt(flag, r, h) {
 }
 
 /**
- * Flag `i` (into FLAGS) as a w×h block with its top-left at (x, y), the hoist on the left. Every
- * pixel of the block is painted, so it reads as cloth at any size.
+ * Flag `i` (into FLAGS) as a block `w` wide with its top-left at (x, y), the hoist on the left, or
+ * on the right with `flip` (a flag flying left from its pole). It is `rowsOf(i, h)` rows deep,
+ * which is `h` or close to it, and every pixel of the block is painted, so it reads as cloth at
+ * any size. Returns the rows drawn.
  */
-export function drawFlag(pc, x, y, w, h, i) {
+export function drawFlag(pc, x, y, w, h, i, flip = false) {
   const flag = flagOf(i)
+  h = rowsOf(i, h)
+  // Column c counted from the hoist, wherever the hoist is.
+  const put = (c, r, col) => pc.px(flip ? x + w - 1 - c : x + c, y + r, col)
   for (let r = 0; r < h; r++) pc.hline(x, x + w - 1, y + r, stripeAt(flag, r, h))
   if (flag.chevron) {
     // The chevron points into the fly from the hoist's middle: a pixel's band is how far it is
@@ -63,7 +81,7 @@ export function drawFlag(pc, x, y, w, h, i) {
     for (let r = 0; r < h; r++) {
       for (let c = 0; c < w; c++) {
         const band = c + Math.floor(Math.abs(r - mid))
-        if (band < bands.length) pc.px(x + c, y + r, bands[band])
+        if (band < bands.length) put(c, r, bands[band])
       }
     }
   }
@@ -79,4 +97,5 @@ export function drawFlag(pc, x, y, w, h, i) {
       }
     }
   }
+  return h
 }

@@ -136,8 +136,9 @@ function flagpoleAt(pc, cx, y, h, f) {
   pc.px(cx, y - h - 1, P.starGold)
   const fw = Math.min(8, Math.max(5, h - 4))
   const left = cx > BUILDING_W / 2
-  // A pole on the right of the building flies its flag to the left, so it stays on the canvas.
-  drawFlag(pc, left ? cx - fw : cx + 2, y - h + 1, fw, 6, f)
+  // A pole on the right of the building flies its flag to the left, so it stays on the canvas:
+  // mirrored, so its hoist (and the progress flag's chevron) is still against the pole.
+  drawFlag(pc, left ? cx - fw : cx + 2, y - h + 1, fw, 6, f, left)
   pc.hline(cx - 1, cx + 2, y, P.lawnSoilDark)
 }
 
