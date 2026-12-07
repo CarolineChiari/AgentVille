@@ -1404,6 +1404,73 @@ export const PALETTE = {
   neonRed: '#ff4a4a',
   neonRedDim: '#6a1f1f',
   neonGlass: '#16203a',
+
+  // ---------- the Kwanzaa theme (src/render/themes/kwanzaa/) ----------
+  // Paint for the roofs, doors and awnings, and the cloth on the poles: the red, black and green
+  // of the bendera, the gold of straw, and cream for trim. A plot's buildings share a family
+  // (PAINT_FAMILIES in kwanzaa/buildings.js).
+  kwanzaaPaint: ['#b8322e', '#2b2925', '#2e7d3c', '#d4a23a', '#f1e6c8'],
+  kwanzaaRedDark: '#84211f',
+  kwanzaaRedLight: '#d95a4c',
+  kwanzaaBlackLight: '#514e46',
+  kwanzaaGreenDark: '#1f5a2a',
+  kwanzaaGreenLight: '#4fa25c',
+  kwanzaaGoldDark: '#a27a22',
+  kwanzaaGoldLight: '#ecc668',
+  // Ochre plaster and cream clapboard: the walls that aren't the village's, the farm's or Eid's.
+  kwanzaaOchre: '#e0b878',
+  kwanzaaOchreDark: '#bd9558',
+  kwanzaaOchreLight: '#f0d09a',
+  kwanzaaCream: '#eee3c6',
+  kwanzaaCreamDark: '#cfc2a0',
+  kwanzaaCreamLight: '#faf3dc',
+  // Woven straw, for the mkeka, the baskets and the screens; and the carved wood of a kinara, a
+  // unity cup and a drum.
+  kwanzaaStraw: '#d9bb6b',
+  kwanzaaStrawDark: '#b3944a',
+  kwanzaaStrawLight: '#ecd590',
+  kwanzaaWood: '#7a4a2a',
+  kwanzaaWoodDark: '#55301a',
+  kwanzaaWoodLight: '#9c663c',
+  kwanzaaHide: '#e9dcc0', // a drum's skin
+  // Ground by yard tone: a lawn, swept earth, brick paving and a courtyard laid with straw matting.
+  // Each is base, shade, light and deepest; then the same in a dry patch and in a lush one, one for
+  // one (see src/render/ground.js). Only the ground is drawn in these.
+  kwanzaaGround: [
+    ['#6f9f52', '#5c8a42', '#87b56a', '#487036'],
+    ['#b98d5e', '#a17748', '#cfa577', '#855f37'],
+    ['#b4705a', '#985a47', '#cb8a73', '#7c4637'],
+    ['#cdb476', '#b39a5c', '#e0c98f', '#957d45'],
+  ],
+  kwanzaaGroundSunny: [
+    ['#7ba651', '#67923f', '#93bf68', '#507833'],
+    ['#c3955c', '#ab7f46', '#d9ad75', '#8d6635'],
+    ['#be775a', '#a26147', '#d59173', '#844c37'],
+    ['#d7bb72', '#bda158', '#ead08b', '#9d8441'],
+  ],
+  kwanzaaGroundLush: [
+    ['#629651', '#4f8141', '#79ab69', '#3d6935'],
+    ['#ae8760', '#96714a', '#c49f79', '#7b5a39'],
+    ['#a96c5c', '#8d5649', '#c08675', '#724339'],
+    ['#c2ae78', '#a8945e', '#d5c391', '#8a7847'],
+  ],
+  // The street round a plot: pale swept stone, lighter than the ground so the plots read.
+  kwanzaaLane: '#d3c4a6',
+  kwanzaaLaneDark: '#b8a98a',
+  kwanzaaLaneLight: '#e7dabf',
+  kwanzaaLaneEdge: '#8f8166',
+  // The harvest mat: the mkeka's straw woven in bands, darker than the plot's matting so the
+  // crops stand out.
+  kwanzaaMat: '#c39a4c',
+  kwanzaaMatDark: '#9c7733',
+  kwanzaaMatLight: '#dbb669',
+  kwanzaaMatDeep: '#6f5222',
+  // The crops, where no other theme's harvest has the colour: a yam's skin, okra, a mango's blush.
+  kwanzaaYam: '#a8693c',
+  kwanzaaYamDark: '#7d4a28',
+  kwanzaaOkra: '#7fae4a',
+  kwanzaaMango: '#f0a23a',
+  kwanzaaCoconut: '#6e4a30',
 }
 
 /** One per plot, picked by a hash of its name with collisions stepped past. */
@@ -1418,6 +1485,7 @@ export const BADGE = {
   working: '#5cc4f2',
   done: '#4fcf6f', // finished, ready for review
   party: '#f7b733', // a merged PR
+
 }
 
 /**
