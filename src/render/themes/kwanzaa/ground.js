@@ -117,7 +117,7 @@ function find(pc, rand, t, variant) {
     pc.ellipse(x, y, 4.5, 2.5, dark)
     for (let i = 0; i < 9; i++) {
       const c = i % 2 ? P.kwanzaaStrawLight : P.kwanzaaStraw
-      pc.hline(x - 4 + ((i * 3) % 8), y - 2 + ((i * 5) % 4), x - 3 + ((i * 3) % 8), c)
+      pc.hline(x - 4 + ((i * 3) % 8), x - 3 + ((i * 3) % 8), y - 2 + ((i * 5) % 4), c)
     }
   } else if (k === 1) {
     // Kernels shelled off an ear of corn: gold, with a dark red one among them.
