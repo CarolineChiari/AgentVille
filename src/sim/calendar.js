@@ -56,6 +56,11 @@ export const HOLIDAYS = [
   { id: 'christmas', label: 'Christmas', theme: 'christmas', on: (y) => dayOf(y, 12, 25), lead: 12, tail: 0, def: true },
   // The first Monday of September, with the week before it for the picnic and a day after for the leftovers.
   { id: 'labor-day', label: 'Labor Day', theme: 'labor-day', on: (y) => nthWeekday(y, 9, 1, 1), lead: 6, tail: 1, def: true },
+  // The seven days from 26 December to New Year's Day, one for each principle. They are the very
+  // days of New Year's Eve's window, so it is not ticked until somebody ticks it, and it stands
+  // before New Year's Eve here because of two windows that open on the same day the first listed
+  // wins: whoever ticked Kwanzaa asked for it.
+  { id: 'kwanzaa', label: 'Kwanzaa', theme: 'kwanzaa', on: (y) => dayOf(y, 12, 26), lead: 0, tail: 6, def: false },
   // The last week of the year, through New Year's Day, which is in the next year's window.
   { id: 'new-years-eve', label: "New Year's Eve", theme: 'new-years-eve', on: (y) => dayOf(y, 12, 31), lead: 5, tail: 1, def: true },
 ]

@@ -495,3 +495,34 @@ greenhouse panels · five families of paint.
 **Finished work**: a **beacon or crystal sample** in the **sample bay** (◈), one shape per kind of work; an
 open PR's is not lit yet.
 **Rooms**: a dome lounge, an ore bay, a grow lab, mission control and a research lab.
+
+## Kwanzaa · `kwanzaa`
+
+The seven days from 26 December to New Year's Day. What is drawn is what the holiday itself names:
+the kinara with its seven candles (three red on the left, one black in the middle, three green on
+the right), cloth in the bendera's red, black and green, the mkeka (the straw mat), mazao (the
+crops), muhindi (ears of corn), the kikombe cha umoja (the unity cup) and zawadi (gifts made by
+hand). It follows the calendar once it is ticked in Settings: its days are New Year's Eve's too, so
+it is the one of the two the village leaves unticked to begin with, and the one it wears when both
+are ticked. Villagers keep their own clothes.
+
+| Sub-theme | `id` | |
+| --- | --- | --- |
+| Gathering hall | `gathering-hall` | Brick halls where the neighbourhood meets, a kinara in every window and cloth in red, black and green |
+| Karamu feast | `karamu-feast` | Long tables set for the feast of the sixth night, straw mats underfoot and everybody bringing a dish |
+| Harvest market | `harvest-market` | Neighbourhood shops and stalls, baskets of crops and ears of corn at every door |
+| Makers' row | `makers-row` | Weavers, carvers and drum makers at work, cloth on the line and gifts made by hand |
+
+**Built from** — fences: cloth on poles, woven straw screens, pennant rails, harvest baskets ·
+ground: lawn, swept earth, brick paving, straw matting · walls: brick, ochre plaster, clapboard,
+timber, clay · four families of paint.
+**Buildings**: a gathering hall with the kinara in its window, a store with baskets of crops and
+corn under the eaves, a maker's studio with woven cloth and a drum, and the karamu table set outdoors.
+A kinara's candles burn only while the window behind them is lit.
+**Finished work**: a **crop** on the **harvest mat** (▦) — a yam for a bug fix, an ear of corn for a
+feature, plantains for a refactor, a calabash for docs, okra for tests, a mango for design, a squash
+for infrastructure, black-eyed peas for data, peppers for performance, collard greens for a review,
+a coconut for research. The bowl is the pull request's colour; an open PR's is not ripe yet: the
+same crop in grey.
+**Landmark**: the village's own.
+**Rooms**: a gathering room, a karamu room, a storeroom and a weaving room.

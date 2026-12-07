@@ -693,6 +693,40 @@ export const THEMES = {
       },
     },
   },
+  kwanzaa: {
+    label: 'Kwanzaa',
+    spotlights: [{ id: 'kinara', label: 'Kinara' }, { id: 'unity-cup', label: 'Unity cup' }, { id: 'corn', label: 'Ear of corn' }, { id: 'drum', label: 'Drum' }, { id: 'gift', label: 'Gift' }],
+    dims: {
+      // Poles hung with cloth in red, black and green, a woven straw screen, a rail of pennants in
+      // the same three colours, and a row of harvest baskets.
+      fence: ['cloth', 'woven', 'pennants', 'baskets'],
+      // A lawn, swept earth, brick paving and a courtyard laid with straw matting.
+      yard: ['lawn', 'earth', 'paving', 'matting'],
+      wall: ['brick', 'plaster', 'clapboard', 'timber', 'clay'],
+      // Paint for the roofs, doors and awnings: the red, black and green of the bendera, and the
+      // gold of straw, in four families (PAINT_FAMILIES in the pack's buildings).
+      roofs: 4,
+    },
+    subthemes: [
+      { id: 'gathering-hall', label: 'Gathering hall', blurb: 'Brick halls where the neighbourhood meets, a kinara in every window and cloth in red, black and green', fence: ['cloth', 'pennants'], yard: ['paving', 'lawn'], wall: ['brick', 'clapboard'], roofs: [0] },
+      { id: 'karamu-feast', label: 'Karamu feast', blurb: 'Long tables set for the feast of the sixth night, straw mats underfoot and everybody bringing a dish', fence: ['pennants', 'baskets'], yard: ['matting', 'lawn'], wall: ['plaster', 'clapboard'], roofs: [1] },
+      { id: 'harvest-market', label: 'Harvest market', blurb: 'Neighbourhood shops and stalls, baskets of crops and ears of corn at every door', fence: ['baskets', 'woven'], yard: ['earth', 'paving'], wall: ['clay', 'plaster', 'brick'], roofs: [2] },
+      { id: 'makers-row', label: "Makers' row", blurb: 'Weavers, carvers and drum makers at work, cloth on the line and gifts made by hand', fence: ['woven', 'cloth'], yard: ['earth', 'matting'], wall: ['timber', 'clay'], roofs: [3] },
+    ],
+    auto: ['gathering-hall', 'karamu-feast', 'harvest-market', 'makers-row'],
+    // Finished work is mazao, the crops: what the work of everybody together brought in, laid in
+    // a bowl on the harvest mat (the mkeka). Each kind of work is a different crop, and the bowl
+    // is the pull request's colour. An open PR's is not ripe yet: the same crop in grey. The glyph is a woven square,
+    // which none of the other themes' glyphs or the open issues' ⚑ is.
+    finished: {
+      one: 'crop', many: 'crops', place: 'harvest mat', glyph: '▦', grow: 'Lay out crops for pull requests',
+      names: {
+        fix: 'Yam', feature: 'Ear of corn', refactor: 'Plantains', docs: 'Calabash', test: 'Okra',
+        ui: 'Mango', infra: 'Squash', data: 'Black-eyed peas', perf: 'Peppers', review: 'Collard greens',
+        research: 'Coconut', misc: 'Oranges',
+      },
+    },
+  },
 }
 
 export const THEME_IDS = Object.keys(THEMES)
