@@ -495,3 +495,34 @@ greenhouse panels · five families of paint.
 **Finished work**: a **beacon or crystal sample** in the **sample bay** (◈), one shape per kind of work; an
 open PR's is not lit yet.
 **Rooms**: a dome lounge, an ore bay, a grow lab, mission control and a research lab.
+
+## MLK Day of Service · `mlk-day`
+
+Martin Luther King Jr. Day as the US keeps it now, a day of service: in the January snow,
+neighbours paint a mural, fill a food bank, ready a community garden for spring and stock the
+library. It follows the calendar: the third Monday of January, with the week before it.
+Everybody wears a knitted bobble hat over their own coat.
+
+| Sub-theme | `id` | |
+| --- | --- | --- |
+| Mural street | `mural-street` | Brick walls with a bright mural going up, ladders and paint pots on the pavement |
+| Food bank | `food-bank` | A community hall stacked with boxes of cans and coats, volunteers sorting at long tables |
+| Community garden | `community-garden` | Raised beds under straw for the winter, a tool shed and new fence posts going in |
+| Library steps | `library-steps` | Stone steps and tall windows, donated books in crates and a reading circle inside |
+
+**Built from** — fences: mural-painted hoarding, placards on stakes, snow-capped iron railings,
+stacked donation boxes · ground: fresh snow, frosted grass, brick pavers, straw mulch · walls: brick,
+clapboard, cut stone, stucco · four families of paint.
+**Buildings**: a community hall with a mural up its side, a food bank, a library and a garden shed, snow on every roof.
+**Finished work**: a **donation** on the **donation table** (❤) — mittens for a bug fix, a seedling for a
+feature, folded blankets for a refactor, a book for docs, a can of soup for tests, a pot of paint for
+design, a toolbox for infrastructure, a crate of apples for data, a flask of cocoa for performance, a
+scarf for a review, a candle in a jar for research, a card for anything else. An open PR's is not
+given yet: the same thing in grey.
+**Landmark**: the village's own.
+**Rooms**: a community hall, a food bank, a garden shed and a reading room.
+
+**Left out, on purpose**: no portrait of Dr. King and none of his words are drawn. The mural is a
+sun rising over hills, placards and signs carry bands of colour rather than lettering, and the dove
+and the vigil candle are the only symbols. A portrait or a quotation is the kind of thing that
+should be drawn with care and checked by people who keep the day, not guessed at in 11 pixels.

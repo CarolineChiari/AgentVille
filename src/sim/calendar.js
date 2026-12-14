@@ -56,6 +56,8 @@ export const HOLIDAYS = [
   { id: 'christmas', label: 'Christmas', theme: 'christmas', on: (y) => dayOf(y, 12, 25), lead: 12, tail: 0, def: true },
   // The first Monday of September, with the week before it for the picnic and a day after for the leftovers.
   { id: 'labor-day', label: 'Labor Day', theme: 'labor-day', on: (y) => nthWeekday(y, 9, 1, 1), lead: 6, tail: 1, def: true },
+  // The third Monday of January, the day of service, with the week before it to plan the projects and a day after to finish them.
+  { id: 'mlk-day', label: 'MLK Day', theme: 'mlk-day', on: (y) => nthWeekday(y, 1, 1, 3), lead: 6, tail: 1, def: true },
   // The last week of the year, through New Year's Day, which is in the next year's window.
   { id: 'new-years-eve', label: "New Year's Eve", theme: 'new-years-eve', on: (y) => dayOf(y, 12, 31), lead: 5, tail: 1, def: true },
 ]

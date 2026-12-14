@@ -60,6 +60,9 @@ function colours(look) {
           // A flat cap is tweed to go with the crew's dungarees: in a villager's own hat colour
           // it read as the everyday cap.
           : kind === 'flatcap' ? P.tweed[(look.vest || 0) % P.tweed.length]
+            // A bobble hat is knitted in one of the day's wools: in a villager's own hat colour
+            // it read as the everyday beanie with a dot on it.
+            : kind === 'bobble' ? P.mlkKnit[(look.vest || 0) % P.mlkKnit.length]
             : look.hat === 1 ? P.hat : P.cloth[(look.hatColor || 0) % P.cloth.length]
   const vest = P.hiVis[(look.vest || 0) % P.hiVis.length]
   // A theme's second uniform colour, on the same draw as the vest's: greenleaf or twilight.
@@ -488,6 +491,15 @@ function hat(pc, c, look, dy, view) {
     pc.hline(5 + dx, 10 + dx, 4 + dy, c.hat)
     pc.hline(4 + dx, 11 + dx, 5 + dy, c.hatS)
     pc.px(5 + dx, 4 + dy, c.hatL)
+  } else if (kind === 'bobble') {
+    // A knitted bobble hat: the beanie's crown with a cream stripe round it, a turned-up cuff and
+    // a cream bobble on top. The stripe and the bobble are what tell it from the everyday beanie.
+    const cx = side ? 7.5 : 8
+    pc.ellipse(cx, 3.5 + dy, 4.3, 2.6, c.hat)
+    pc.hline(5, 10, 3 + dy, P.mlkPaint[7])
+    pc.hline(4, 11, 5 + dy, c.hatS)
+    pc.hline(6, 9, 0 + dy, P.mlkPaint[7])
+    pc.px(side ? 7 : 8, 0 + dy, P.mlkSnowShade)
   } else if (kind === 'bow') {
     // A bow in the hair, on the side you can see.
     const x = view === 'back' ? 5 : 10

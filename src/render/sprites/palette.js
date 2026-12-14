@@ -1339,6 +1339,71 @@ export const PALETTE = {
   spaceBedLight: '#403c58',
   spaceBedDeep: '#181625',
 
+  // ---------- the MLK Day of Service theme (src/render/themes/mlk-day/) ----------
+  // Paint for the roofs, doors and signs: plum, sunrise orange, sky blue, gold, leaf green, deep
+  // teal, berry, and the cream every trim is painted. A plot's buildings share a family of three
+  // (PAINT_FAMILIES in mlk-day/buildings.js).
+  mlkPaint: ['#6b3f7a', '#e0793a', '#4f8fcf', '#e8b63f', '#4f9a55', '#2f6f78', '#a8345a', '#f4eedf'],
+  // A mural's colours, warm to cool: what goes up on the hoarding and the hall's side wall.
+  mlkMural: ['#e0793a', '#e8b63f', '#4f9a55', '#4f8fcf', '#6b3f7a', '#a8345a'],
+  // Snow, as it lies on roofs, railings and sills: light, shaded in the blue of its shadow, and deep.
+  mlkSnow: '#f3f7fc',
+  mlkSnowShade: '#c9d6e6',
+  mlkSnowDeep: '#9fb2cb',
+  // Walls that aren't the village's: pale blue-grey clapboard, warm stucco and the library's cut stone.
+  mlkClap: '#dfe6ea',
+  mlkClapDark: '#b6c2ca',
+  mlkClapLight: '#f0f4f6',
+  mlkStucco: '#e9d8bd',
+  mlkStuccoDark: '#c8b493',
+  mlkStuccoLight: '#f6ead6',
+  mlkStone: '#cfc8b8',
+  mlkStoneDark: '#a9a190',
+  mlkStoneLight: '#e6e0d2',
+  // Donations: cardboard boxes, tins of soup, a railing's black iron and a dove's grey.
+  mlkCard: '#c49a62',
+  mlkCardDark: '#9c7444',
+  mlkCardLight: '#dcb983',
+  mlkTin: '#b8c0c8',
+  mlkTinDark: '#8a949e',
+  mlkIron: '#2f3238',
+  mlkIronLight: '#555a63',
+  mlkDoveShade: '#c9cfd8',
+  mlkCocoa: '#6b4430',
+  // A bobble hat's wool: plum, orange, teal or berry, with a cream band and bobble.
+  mlkKnit: ['#6b3f7a', '#e0793a', '#2f6f78', '#a8345a'],
+  // Ground by yard tone: fresh snow, frosted grass, swept brick pavers and a garden's straw mulch.
+  // Each is base, shade, light and deepest; then the same where the sun has got at it and where it
+  // lies thick, one for one (see src/render/ground.js). Only the ground is drawn in these.
+  mlkGround: [
+    ['#e8eef6', '#d3dceb', '#f5f8fc', '#b8c5d8'],
+    ['#9fb7a0', '#88a28b', '#bccfbd', '#6f8a73'],
+    ['#a46454', '#8a5144', '#bb7a69', '#6c3f35'],
+    ['#c9a964', '#ae8f4f', '#dcc183', '#8c7038'],
+  ],
+  mlkGroundSunny: [
+    ['#edf1f5', '#d8dfe9', '#f8fafc', '#bdc8d6'],
+    ['#a9bb98', '#92a683', '#c3d2b2', '#798d6a'],
+    ['#ad6c5a', '#93594a', '#c3826f', '#74463a'],
+    ['#d2b268', '#b79853', '#e4ca88', '#95783c'],
+  ],
+  mlkGroundLush: [
+    ['#e1e9f4', '#cbd6e8', '#eef3fa', '#afbed4'],
+    ['#93b39c', '#7c9e86', '#b0cab8', '#64866f'],
+    ['#9c5f52', '#824c41', '#b37467', '#653a32'],
+    ['#bfa463', '#a48a4e', '#d3bc82', '#836b37'],
+  ],
+  // The street round a plot: grey slush, darker than the snowy ground so the plots read.
+  mlkLane: '#9aa1aa',
+  mlkLaneDark: '#848b95',
+  mlkLaneLight: '#b5bbc3',
+  mlkLaneEdge: '#6b717b',
+  // The donation table: dark boards, so a gift stands out on it whatever the plot is laid in.
+  mlkTable: '#8a5a3a',
+  mlkTableDark: '#6d4529',
+  mlkTableLight: '#a8754f',
+  mlkTableDeep: '#4f311d',
+
   // ---------- landmarks (src/render/sprites/landmarks.js) ----------
   // A campfire's flame, outside in to its white-hot heart, and the embers left when nobody is in.
   flame: '#f0662a',
