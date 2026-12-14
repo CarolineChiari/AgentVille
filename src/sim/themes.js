@@ -693,6 +693,42 @@ export const THEMES = {
       },
     },
   },
+  'mlk-day': {
+    label: 'MLK Day of Service',
+    spotlights: [{ id: 'dove', label: 'Dove' }, { id: 'vigil', label: 'Vigil candle' }, { id: 'mitten', label: 'Mitten' }, { id: 'book', label: 'Library book' }, { id: 'brush', label: 'Paintbrush' }],
+    dims: {
+      // Hoarding painted with a mural, hand-lettered placards on stakes (bands of colour, no
+      // words), iron railings capped with snow, and boxes of donations stacked two high.
+      fence: ['muralboards', 'placards', 'railing', 'boxes'],
+      // Fresh snow, frosted grass, swept brick paving and a garden's straw mulch, put to bed for winter.
+      yard: ['snow', 'frost', 'pavers', 'straw'],
+      wall: ['brick', 'clapboard', 'stone', 'stucco'],
+      // Paint for the roofs, doors and signs: plum, sunrise orange, sky blue, gold, leaf green,
+      // deep teal and berry, in four families (PAINT_FAMILIES in the pack's buildings).
+      roofs: 4,
+    },
+    subthemes: [
+      { id: 'mural-street', label: 'Mural street', blurb: 'Brick walls with a bright mural going up, ladders and paint pots on the pavement', fence: ['muralboards', 'railing'], yard: ['pavers', 'snow'], wall: ['brick', 'stucco'], roofs: [0] },
+      { id: 'food-bank', label: 'Food bank', blurb: 'A community hall stacked with boxes of cans and coats, volunteers sorting at long tables', fence: ['boxes', 'placards'], yard: ['snow', 'pavers'], wall: ['clapboard', 'brick'], roofs: [1] },
+      { id: 'community-garden', label: 'Community garden', blurb: 'Raised beds under straw for the winter, a tool shed and new fence posts going in', fence: ['placards', 'boxes'], yard: ['straw', 'frost'], wall: ['clapboard', 'stucco'], roofs: [2] },
+      { id: 'library-steps', label: 'Library steps', blurb: 'Stone steps and tall windows, donated books in crates and a reading circle inside', fence: ['railing', 'muralboards'], yard: ['frost', 'snow'], wall: ['stone', 'brick'], roofs: [3] },
+    ],
+    auto: ['mural-street', 'food-bank', 'community-garden', 'library-steps'],
+    // A cold Monday in January: everyone in a knitted bobble hat over their own coat.
+    outfit: { hat: 'bobble' },
+    // Finished work is a donation laid on the table, a different gift for each kind of work: mittens,
+    // a seedling, folded blankets, a book, a can of soup, a pot of paint, a toolbox, a crate of
+    // apples, a flask of cocoa, a scarf, a candle in a jar, a card. An open PR's is not given yet:
+    // the same thing in grey. The glyph is a heart, which none of the other themes' glyphs is.
+    finished: {
+      one: 'donation', many: 'donations', place: 'donation table', glyph: '\u2764', grow: 'Lay out donations for pull requests',
+      names: {
+        fix: 'Mittens', feature: 'Seedling', refactor: 'Folded blankets', docs: 'Book', test: 'Can of soup',
+        ui: 'Paint pot', infra: 'Toolbox', data: 'Crate of apples', perf: 'Flask of cocoa', review: 'Scarf',
+        research: 'Candle in a jar', misc: 'Card',
+      },
+    },
+  },
 }
 
 export const THEME_IDS = Object.keys(THEMES)

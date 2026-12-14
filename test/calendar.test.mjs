@@ -75,8 +75,9 @@ test('unticked holidays are skipped, and defaults hold for what was never chosen
 
 test('nextHoliday names the next window to open, even in the next year', () => {
   const n = nextHoliday(dayOf(2026, 12, 28))
-  assert.equal(n.holiday.id, 'independence-day')
-  assert.equal(n.start, dayOf(2027, 6, 28))
+  assert.equal(n.holiday.id, 'mlk-day')
+  assert.equal(n.start, dayOf(2027, 1, 12))
+  assert.equal(nextHoliday(dayOf(2027, 1, 20)).holiday.id, 'independence-day')
   assert.equal(nextHoliday(dayOf(2026, 8, 15)).holiday.id, 'labor-day')
   assert.equal(nextHoliday(dayOf(2026, 8, 15)).start, dayOf(2026, 9, 1))
   assert.equal(nextHoliday(dayOf(2026, 9, 9)).holiday.id, 'halloween')
@@ -90,4 +91,15 @@ test('Labor Day is the first Monday of September, with the week before it', () =
   assert.equal(activeHoliday(dayOf(2026, 9, 1)).holiday.id, 'labor-day')
   assert.equal(activeHoliday(dayOf(2026, 9, 8)).holiday.id, 'labor-day')
   assert.equal(activeHoliday(dayOf(2026, 9, 9)), null)
+})
+
+test('MLK Day is the third Monday of January, with the week before it', () => {
+  const mlk = HOLIDAYS.find((h) => h.id === 'mlk-day')
+  assert.equal(mlk.on(2027), dayOf(2027, 1, 18))
+  assert.equal(mlk.on(2028), dayOf(2028, 1, 17))
+  assert.equal(mlk.on(2026), dayOf(2026, 1, 19))
+  assert.equal(activeHoliday(dayOf(2027, 1, 11)), null)
+  assert.equal(activeHoliday(dayOf(2027, 1, 12)).holiday.id, 'mlk-day')
+  assert.equal(activeHoliday(dayOf(2027, 1, 19)).holiday.id, 'mlk-day')
+  assert.equal(activeHoliday(dayOf(2027, 1, 20)), null)
 })
