@@ -495,3 +495,31 @@ greenhouse panels · five families of paint.
 **Finished work**: a **beacon or crystal sample** in the **sample bay** (◈), one shape per kind of work; an
 open PR's is not lit yet.
 **Rooms**: a dome lounge, an ore bay, a grow lab, mission control and a research lab.
+
+## St Patrick's Day · `st-patricks-day`
+
+The 17th of March: green everywhere, shamrock in the fields, bunting in the tricolour's green,
+white and orange, music in the hall and a stand for the parade. It follows the calendar: the week
+before the 17th and the day after. The harp, Ireland's emblem, is drawn on the hall and as a
+keepsake, never on anybody's clothes; there are no leprechauns, pots of gold or pints, which would
+be caricature rather than the day as people who keep it know it. The villagers keep their everyday
+clothes and the landmarks stay the village's.
+
+| Sub-theme | `id` | |
+| --- | --- | --- |
+| Parade street | `parade-street` | Painted shopfronts on a flagstone street, tricolour bunting and a stand for the parade |
+| Shamrock cottages | `shamrock-cottages` | Whitewashed thatched cottages behind dry-stone walls, shamrock in every field |
+| Céilí hall | `ceili-hall` | Stone halls with a harp over the door, music and dancing spilling out onto the green |
+| Painted town | `painted-town` | Rows of houses rendered yellow, blue and pink, bright doors and heather on the hill behind |
+
+**Built from** — fences: dry stone, tricolour bunting, hawthorn hedge, green iron railings ·
+ground: shamrock field, meadow, limestone flags, heather · walls: whitewash, stone, painted boards,
+brick, coloured render · four families of paint.
+**Buildings**: a whitewashed cottage under thatch with a half-door, a painted shopfront, a céilí hall with a harp over the door, and a stand for the parade.
+**Finished work**: a **keepsake** in the **shamrock bed** (☘) — a sprig of shamrock for a bug fix,
+a harp for a feature, a knotwork brooch for a refactor, an illuminated book for docs, a tin whistle
+for tests, a rosette for design, a standing stone for infrastructure, a bodhrán for data, a fiddle
+for performance, a parade baton for a review, a lantern for research and a posy of daffodils for
+the rest. An open PR's is not finished yet: the same thing in grey.
+**Landmark**: the village's own.
+**Rooms**: the parade committee's room, a turf-fire kitchen, a céilí hall and a front parlour.
