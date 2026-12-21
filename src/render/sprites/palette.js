@@ -1339,6 +1339,67 @@ export const PALETTE = {
   spaceBedLight: '#403c58',
   spaceBedDeep: '#181625',
 
+  // ---------- the St Patrick's Day theme (src/render/themes/st-patricks-day/) ----------
+  // Paint for the roofs, doors, shopfronts and fascias: emerald, kelly green, orange, cream, gold,
+  // navy, a red door and teal. A plot's buildings share a family of three (PAINT_FAMILIES in
+  // st-patricks-day/buildings.js); the cream is every family's trim.
+  patrickPaint: ['#1d7548', '#3b963f', '#d9772b', '#f4eedb', '#d3a43a', '#2a3c69', '#b5352d', '#2e8784'],
+  // The tricolour's green, white and orange, for bunting and the flag; the gold of a harp.
+  patrickTricolour: ['#169b62', '#f8f5ec', '#ff883e'],
+  patrickTricolourDark: ['#0f6f46', '#d8d3c4', '#c8652b'],
+  patrickGold: '#d6aa3d',
+  patrickGoldDark: '#a07a23',
+  patrickGoldLight: '#f0d27a',
+  // Shamrock: the three-leaved clover, in three greens.
+  shamrock: '#3d9e4b',
+  shamrockDark: '#276f35',
+  shamrockLight: '#6fc36b',
+  // Whitewash and coloured render: the walls that aren't the village's.
+  patrickWhitewash: '#f1eee4',
+  patrickWhitewashDark: '#cfcabb',
+  patrickWhitewashLight: '#fbf9f2',
+  // A row of rendered houses in pastel yellow, blue, pink and green, each with its shade.
+  patrickRender: ['#ebc76c', '#93c3d5', '#e8a6a2', '#bbd78c'],
+  patrickRenderDark: ['#c7a14c', '#6f9fb2', '#c4807d', '#97b368'],
+  // A fiddle's varnish, a bodhrán's skin, and the brown of turf stacked for the fire.
+  patrickFiddle: '#a3552b',
+  patrickFiddleDark: '#6f361a',
+  patrickSkin: '#ead9b1',
+  patrickTurf: '#5b4330',
+  patrickTurfDark: '#3e2c1e',
+  patrickTurfLight: '#7a5d44',
+  // Ground by yard tone: a shamrock field, a green meadow, limestone flags and heather on the hill.
+  // Each is base, shade, light and deepest; then the same in a dry patch and in a lush one, one
+  // for one (see src/render/ground.js). Only the ground is drawn in these.
+  patrickGround: [
+    ['#4f9c45', '#3f8738', '#68b45c', '#30702c'],
+    ['#76b04f', '#629b3f', '#8fc566', '#4c8131'],
+    ['#a7aba3', '#8e9289', '#c0c3bb', '#73776f'],
+    ['#8a7a72', '#74655e', '#a39189', '#5b4e48'],
+  ],
+  patrickGroundSunny: [
+    ['#5ba444', '#4a8f37', '#74bc5b', '#3a782b'],
+    ['#84b84d', '#70a33d', '#9dcd64', '#58892f'],
+    ['#b1b29e', '#989985', '#cacab6', '#7d7e6b'],
+    ['#968070', '#7f6a5c', '#af9887', '#655246'],
+  ],
+  patrickGroundLush: [
+    ['#45934a', '#367e3c', '#5eab61', '#286731'],
+    ['#6aa955', '#579445', '#83be6c', '#437a37'],
+    ['#9ea6a6', '#858d8d', '#b7bebe', '#6b7373'],
+    ['#82757a', '#6c6064', '#9b8c91', '#54494e'],
+  ],
+  // The street round a plot: pale limestone, lighter than the ground so the plots read.
+  patrickLane: '#c3c2b7',
+  patrickLaneDark: '#a6a59a',
+  patrickLaneLight: '#dcdbd1',
+  patrickLaneEdge: '#7c7b72',
+  // The shamrock bed where finished work is laid: dark peat, so what stands on it reads.
+  patrickPeat: '#5e4833',
+  patrickPeatDark: '#463521',
+  patrickPeatLight: '#77604a',
+  patrickPeatDeep: '#2f2517',
+
   // ---------- landmarks (src/render/sprites/landmarks.js) ----------
   // A campfire's flame, outside in to its white-hot heart, and the embers left when nobody is in.
   flame: '#f0662a',

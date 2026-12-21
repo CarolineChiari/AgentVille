@@ -46,6 +46,8 @@ export function nthWeekday(year, month, weekday, n) {
 
 /** @type {Holiday[]} */
 export const HOLIDAYS = [
+  // The 17th of March, with the week before it for the bunting and a day after for the tidying.
+  { id: 'st-patricks-day', label: "St Patrick's Day", theme: 'st-patricks-day', on: (y) => dayOf(y, 3, 17), lead: 6, tail: 1, def: true },
   // From the 24th, a week of pumpkins, and the morning after for the sweets.
   { id: 'halloween', label: 'Halloween', theme: 'halloween', on: (y) => dayOf(y, 10, 31), lead: 7, tail: 1, def: true },
   // The fourth Thursday of November, with the week before it for the cooking.

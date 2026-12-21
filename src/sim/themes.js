@@ -693,6 +693,40 @@ export const THEMES = {
       },
     },
   },
+  'st-patricks-day': {
+    label: "St Patrick's Day",
+    spotlights: [{ id: 'shamrock', label: 'Shamrock' }, { id: 'harp', label: 'Harp' }, { id: 'fiddle', label: 'Fiddle' }, { id: 'bodhran', label: 'Bodhrán' }, { id: 'tricolour', label: 'Tricolour' }],
+    dims: {
+      // Dry-stone walls, a rail hung with green, white and orange bunting, a hawthorn hedge with
+      // shamrock at its foot, and green-painted iron railings.
+      fence: ['drystone', 'bunting', 'hedge', 'railings'],
+      // A shamrock field, a green meadow, limestone flags and heather on the hill.
+      yard: ['shamrock', 'meadow', 'flagstone', 'heath'],
+      wall: ['whitewash', 'stone', 'painted', 'brick', 'render'],
+      // Paint for the roofs, doors and shopfronts: four families of three (PAINT_FAMILIES in the
+      // pack's buildings).
+      roofs: 4,
+    },
+    subthemes: [
+      { id: 'parade-street', label: 'Parade street', blurb: 'Painted shopfronts on a flagstone street, tricolour bunting and a stand for the parade', fence: ['bunting', 'railings'], yard: ['flagstone', 'meadow'], wall: ['painted', 'render'], roofs: [0] },
+      { id: 'shamrock-cottages', label: 'Shamrock cottages', blurb: 'Whitewashed thatched cottages behind dry-stone walls, shamrock in every field', fence: ['drystone', 'hedge'], yard: ['shamrock', 'meadow'], wall: ['whitewash', 'stone'], roofs: [1] },
+      { id: 'ceili-hall', label: 'Céilí hall', blurb: 'Stone halls with a harp over the door, music and dancing spilling out onto the green', fence: ['railings', 'drystone'], yard: ['meadow', 'flagstone'], wall: ['stone', 'brick'], roofs: [2] },
+      { id: 'painted-town', label: 'Painted town', blurb: 'Rows of houses rendered yellow, blue and pink, bright doors and heather on the hill behind', fence: ['hedge', 'bunting'], yard: ['heath', 'shamrock'], wall: ['render', 'whitewash'], roofs: [3] },
+    ],
+    auto: ['parade-street', 'shamrock-cottages', 'ceili-hall', 'painted-town'],
+    // Finished work is a keepsake of the day laid in the shamrock bed, each kind of work its own: a
+    // sprig of shamrock, a harp, a tin whistle, a fiddle, a bodhrán. An open PR's is not finished
+    // yet: the same thing in grey. The glyph is the shamrock, which none of the other themes'
+    // glyphs is.
+    finished: {
+      one: 'keepsake', many: 'keepsakes', place: 'shamrock bed', glyph: '\u2618', grow: 'Lay keepsakes in the shamrock bed for pull requests',
+      names: {
+        fix: 'Sprig of shamrock', feature: 'Harp', refactor: 'Knotwork brooch', docs: 'Illuminated book', test: 'Tin whistle',
+        ui: 'Rosette', infra: 'Standing stone', data: 'Bodhrán', perf: 'Fiddle', review: 'Parade baton',
+        research: 'Lantern', misc: 'Posy of daffodils',
+      },
+    },
+  },
 }
 
 export const THEME_IDS = Object.keys(THEMES)
