@@ -33,6 +33,14 @@ export function heading(held) {
   return { x, y }
 }
 
+/**
+ * Is this key a press of the control the keyboard is on, rather than a village shortcut? Enter opens
+ * the selected thread, but with a button focused by Tab it has to press that button. Only one the
+ * keyboard reached (`:focus-visible`): after a mouse click, Enter is still the shortcut.
+ */
+export const pressesControl = (e) =>
+  e.key === 'Enter' && Boolean(e.target?.closest?.('button, a[href], summary')?.matches(':focus-visible'))
+
 // ---------- press, drag, click ----------
 
 /** How far a press may wander before it counts as a drag rather than a click, in CSS pixels. */

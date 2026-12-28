@@ -24,7 +24,7 @@ export function createTaskEditor(root, village) {
         ${rows.length ? rows.map(({ task: x, global: g }) => `<li class="${x.id === editing && g === editingGlobal ? 'editing' : ''}">
           <span title="${esc(x.prompt)}">${esc(x.label)}${g ? ' <small>(every repo)</small>' : ''}</span>
           <button class="btn" data-act="edit" data-id="${esc(x.id)}" data-global="${g}">Edit</button>
-          <button class="btn danger" data-act="delete" data-id="${esc(x.id)}" data-global="${g}" title="Delete">✕</button></li>`).join('') : '<li class="empty">None yet.</li>'}
+          <button class="btn danger" data-act="delete" data-id="${esc(x.id)}" data-global="${g}" title="Delete" aria-label="${esc(`Delete ${x.label}`)}">✕</button></li>`).join('') : '<li class="empty">None yet.</li>'}
       </ul>
       <label class="stack">${t ? 'Edit task' : 'New task'}
         <input type="text" data-f="label" maxlength="${LABEL_MAX}" placeholder="Button name, e.g. Deploy to staging" value="${esc(t?.label || '')}" spellcheck="false"></label>

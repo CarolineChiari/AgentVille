@@ -1,5 +1,5 @@
 // The thread card: parked beside the selected villager, following it around the screen.
-import { esc, ago, bytes, openLabel } from './dom.js'
+import { esc, ago, bytes, keepFocus, letGo, openLabel } from './dom.js'
 import { STATUS_LABEL, needsInputLabel, transcriptProgress } from '../sim/status.js'
 import { sprites } from '../render/sprites/registry.js'
 import { ACCENTS, BADGE, PALETTE as P, PETALS } from '../render/sprites/palette.js'
@@ -159,25 +159,26 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
   card.addEventListener('change', (e) => {
     if (e.target.matches('select[data-f="to"]')) handTo = e.target.value
     else if (e.target.matches('select[data-f="boardFilter"]')) {
-      e.target.blur()
       const bd = village.board(village.selected)
-      if (bd) {
+      letGo(card, e.target, () => {
+        if (!bd) return
         issuesShown = ISSUE_CARD_MAX
         village.setBoardFilter(bd.project, e.target.value)
-      }
+      })
     }
     else if (e.target.matches('select[data-f="spotlight"]')) {
-      e.target.blur()
-      if (e.target.value !== KEEP_SPOTLIGHT) village.spotlight(village.selected, e.target.value)
+      letGo(card, e.target, () => {
+        if (e.target.value !== KEEP_SPOTLIGHT) village.spotlight(village.selected, e.target.value)
+      })
     } else if (e.target.matches('select[data-f="marker"]')) {
-      e.target.blur()
       const [theme = '', marker = ''] = e.target.value.split('/')
-      village.setSpotlightMarker(village.selected, theme, marker)
+      letGo(card, e.target, () => village.setSpotlightMarker(village.selected, theme, marker))
     } else if (e.target.matches('select[data-f="group"]')) {
       // Let go of it first: the card keeps a focused picker as it is, and this one has done its job.
-      e.target.blur()
-      if (e.target.value === NEW_GROUP) startGroup()
-      else village.setGroup(village.selected, e.target.value)
+      letGo(card, e.target, () => {
+        if (e.target.value === NEW_GROUP) startGroup()
+        else village.setGroup(village.selected, e.target.value)
+      })
     }
   })
 
@@ -221,7 +222,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       if (bd) {
         issuesShown += ISSUE_CARD_STEP
         const top = card.querySelector('ul.issues')?.scrollTop || 0
-        fillBoard(bd)
+        keepFocus(card, () => fillBoard(bd))
         const list = card.querySelector('ul.issues')
         if (list) list.scrollTop = top // the refill resets it; stay where the reader was
       }
@@ -232,7 +233,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       tasksOpen = !tasksOpen
       const t = village.thread(village.selected)
       if (t) {
-        fill(t)
+        keepFocus(card, () => fill(t))
         drawAvatar(village.world.villager(village.selected))
       }
     } else if (act === 'reply') {
@@ -278,7 +279,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
           ${t.needsInput && t.needsInputText ? `<q class="asking">${esc(t.needsInputText)}</q>` : ''}
         </div>
         <button class="btn" data-act="rename" title="Rename (or double-click the name)" aria-label="Rename">✎</button>
-        <button class="btn" data-act="close" title="Close (Esc)">✕</button>
+        <button class="btn" data-act="close" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       <ul class="meta">${meta.map(([k, v]) => `<li><span>${esc(k)}</span><span title="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
       ${groupPicker(t)}
@@ -453,7 +454,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
   /** Redraw only the Built section, so a slow read never rebuilds the card under the pointer. */
   function paintBuilt() {
     const slot = card.querySelector('.built')
-    if (slot) slot.innerHTML = `<h4>Built</h4>${builtSection()}`
+    if (slot) keepFocus(card, () => { slot.innerHTML = `<h4>Built</h4>${builtSection()}` })
   }
 
   /** Sprite params in a flower's own plot's theme, so a card shows what the plot shows. */
@@ -481,7 +482,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
           <b title="${esc(wasTitle(t))}">${t.villager ? `<span class="vname">${esc(t.villager)}</span> ` : ''}${esc(t.title)}</b>
           <span class="status"><span style="color:${color}">${esc(finishedWords(f.theme).glyph)}</span> ${esc(f.name)} · ${esc(f.workLabel)}</span>
         </div>
-        <button class="btn" data-act="close" title="Close (Esc)">✕</button>
+        <button class="btn" data-act="close" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       ${t.preview && t.preview !== t.title ? `<p class="preview">${esc(t.preview)}</p>` : ''}
       <ul class="meta">${meta.map(([k, v]) => `<li><span>${esc(k)}</span><span title="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
@@ -542,7 +543,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
           <b title="${esc(pr.title)}">${esc(pr.title)}</b>
           <span class="status">${status}</span>
         </div>
-        <button class="btn" data-act="close" title="Close (Esc)">✕</button>
+        <button class="btn" data-act="close" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       <ul class="meta">${meta.map(([k, v]) => `<li><span>${esc(k)}</span><span title="${esc(v)}">${esc(v)}</span></li>`).join('')}</ul>
       ${who}
@@ -596,9 +597,9 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
         <canvas class="avatar" width="16" height="24"></canvas>
         <div style="min-width:0;flex:1">
           <b title="${esc(b.slug)}">${esc(b.project)}</b>
-          <span class="status"><span style="color:${P.pin}">⚑</span> ${n} open issue${n === 1 ? '' : 's'}${b.filter ? ` of ${b.total}` : ''}</span>
+          <span class="status"><span style="color:${P.pinLight}">⚑</span> ${n} open issue${n === 1 ? '' : 's'}${b.filter ? ` of ${b.total}` : ''}</span>
         </div>
-        <button class="btn" data-act="close" title="Close (Esc)">✕</button>
+        <button class="btn" data-act="close" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       ${filter}
       ${who}
@@ -618,6 +619,12 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
     g.clearRect(0, 0, c.width, c.height)
     g.drawImage(sprites.get('villager.idle.s', 0, { look: v.look }), 0, 0)
   }
+
+  /**
+   * Fill the card, keeping the keyboard's place in it while it is still about the same thing. On
+   * another one it starts over: a second Enter must not archive whoever was selected next.
+   */
+  const refill = (id, draw) => (id === shownId ? keepFocus(card, draw) : draw())
 
   return {
     /** Open the selected villager's group picker, for the G key. False when there is none to open. */
@@ -652,7 +659,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
         const key = `board|${bd.filter}|${bd.total}|${bd.viewer}|${bd.labels.join()}|${bd.issues.map((i) => `${i.number}:${i.updatedAt}:${i.takenBy}`).join()}|${bd.candidates.map((t) => `${t.id}:${t.title}`).join()}`
         if (id !== shownId || key !== shownKey) {
           if (id !== shownId) issuesShown = ISSUE_CARD_MAX
-          fillBoard(bd)
+          refill(id, () => fillBoard(bd))
           shownId = id
           shownKey = key
         }
@@ -663,7 +670,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       if (f?.pr) {
         const key = `pr|${f.open}|${f.pr.title}|${f.pr.labels.join()}|${checksWords(f.pr)}|${f.theme}|${village.idleVillagers(f.project).map((t) => `${t.id}:${t.title}`).join()}`
         if (id !== shownId || key !== shownKey) {
-          fillPr(f)
+          refill(id, () => fillPr(f))
           shownId = id
           shownKey = key
         }
@@ -683,9 +690,9 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       if (id === shownId && key !== shownKey && card.querySelector('select[data-f="group"]:focus, select[data-f="spotlight"]:focus, select[data-f="marker"]:focus, textarea.reply:focus') && Boolean(t.running || t.needsInput) === replyBusy) return
       if (id !== shownId || key !== shownKey) {
         if (id !== shownId) tasksOpen = false
-        if (flower) fillFinished(t, flower)
+        if (flower) refill(id, () => fillFinished(t, flower))
         else {
-          fill(t)
+          refill(id, () => fill(t))
           drawAvatar(village.world.villager(id))
         }
         shownId = id

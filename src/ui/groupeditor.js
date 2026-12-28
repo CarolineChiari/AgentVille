@@ -33,7 +33,7 @@ export function createGroupEditor(root, village) {
           <button class="swatch" data-act="colors" data-group="${esc(g.id)}" style="${swatch(g.color)}" title="Its flag’s colour" aria-label="${esc(`Colour of ${g.name}`)}" aria-expanded="${picking === g.id}"></button>
           <input type="text" data-f="name" data-group="${esc(g.id)}" maxlength="${GROUP_NAME_MAX}" value="${esc(g.name)}" spellcheck="false" aria-label="Group name">
           <span class="n" title="Sessions in it on the map">${members(g.id)}</span>
-          <button class="btn danger" data-act="remove" data-group="${esc(g.id)}" title="Take the group down. Its sessions stay where they are, in no group.">✕</button></li>
+          <button class="btn danger" data-act="remove" data-group="${esc(g.id)}" title="Take the group down. Its sessions stay where they are, in no group." aria-label="${esc(`Remove ${g.name}`)}">✕</button></li>
           ${picking === g.id ? `<li class="palette">${ACCENTS.map((_, i) => `<button class="swatch ${i === g.color ? 'on' : ''}" data-act="color" data-group="${esc(g.id)}" data-color="${i}" style="${swatch(i)}" aria-label="Colour ${i + 1}"></button>`).join('')}</li>` : ''}`).join('')
           : '<li class="empty">None yet.</li>'}
       </ul>

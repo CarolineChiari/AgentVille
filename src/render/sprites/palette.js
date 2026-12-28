@@ -128,6 +128,7 @@ export const PALETTE = {
   glitter: '#fff3b0',
   paper: '#f6f0dc',
   pin: '#d9443a',
+  pinLight: '#ff8577', // the pin's red as text: the pin itself is too dark to read on a panel
   seed: '#6b4426',
   cactus: '#5f9a4c',
 
