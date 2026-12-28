@@ -11,6 +11,8 @@ import { GROUP_NAME_MAX, sameName } from '../game/groups.js'
 import { SPOTLIGHT_SPANS, timeLeft } from '../game/spotlight.js'
 
 const GAP = 18
+/** The lists in a card that scroll on their own, and keep their place when it is filled again. */
+const LISTS = ['.files', '.prs ul', '.issues']
 /** Files listed in a card's Built section before it offers the rest. */
 const BUILT_MAX = 6
 /** What each kind of change did to the file, in one character. */
@@ -221,10 +223,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       const bd = village.board(village.selected)
       if (bd) {
         issuesShown += ISSUE_CARD_STEP
-        const top = card.querySelector('ul.issues')?.scrollTop || 0
-        keepFocus(card, () => fillBoard(bd))
-        const list = card.querySelector('ul.issues')
-        if (list) list.scrollTop = top // the refill resets it; stay where the reader was
+        keepFocus(card, () => fillBoard(bd), LISTS)
       }
     } else if (act === 'issuesPage') {
       const bd = village.board(village.selected)
@@ -233,7 +232,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
       tasksOpen = !tasksOpen
       const t = village.thread(village.selected)
       if (t) {
-        keepFocus(card, () => fill(t))
+        keepFocus(card, () => fill(t), LISTS)
         drawAvatar(village.world.villager(village.selected))
       }
     } else if (act === 'reply') {
@@ -454,7 +453,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
   /** Redraw only the Built section, so a slow read never rebuilds the card under the pointer. */
   function paintBuilt() {
     const slot = card.querySelector('.built')
-    if (slot) keepFocus(card, () => { slot.innerHTML = `<h4>Built</h4>${builtSection()}` })
+    if (slot) keepFocus(card, () => { slot.innerHTML = `<h4>Built</h4>${builtSection()}` }, LISTS)
   }
 
   /** Sprite params in a flower's own plot's theme, so a card shows what the plot shows. */
@@ -624,7 +623,7 @@ export function createCard(root, village, { onTranscript = () => {}, onEditTasks
    * Fill the card, keeping the keyboard's place in it while it is still about the same thing. On
    * another one it starts over: a second Enter must not archive whoever was selected next.
    */
-  const refill = (id, draw) => (id === shownId ? keepFocus(card, draw) : draw())
+  const refill = (id, draw) => (id === shownId ? keepFocus(card, draw, LISTS) : draw())
 
   return {
     /** Open the selected villager's group picker, for the G key. False when there is none to open. */

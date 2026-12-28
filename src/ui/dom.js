@@ -29,21 +29,39 @@ export function focusedKey(root) {
   return el.matches('button, select') && !el.matches(':focus-visible') ? '' : controlKey(el)
 }
 
+/** Nothing has the focus, so it is free to take. */
+const unfocused = () => !document.activeElement || document.activeElement === document.body
+
+/** Focus the panel itself, for want of a control in it, so the next Tab goes on from here. */
+export function focusPanel(root) {
+  if (!unfocused()) return
+  if (!root.hasAttribute('tabindex')) root.setAttribute('tabindex', '-1') // a plain div refuses the focus
+  root.focus({ preventScroll: true })
+}
+
 /** Focus the control in `root` this key names, unless something else has taken the focus since. */
 export function focusKey(root, key) {
-  if (!key || (document.activeElement && document.activeElement !== document.body)) return
+  if (!key || !unfocused()) return
   const again = [...root.querySelectorAll('button, a[href], input, select, textarea')].find((el) => !el.disabled && controlKey(el) === key)
-  // Gone: the panel itself, where it can take the focus, so the next Tab goes on from here.
-  ;(again || root).focus({ preventScroll: true })
+  if (!again) return focusPanel(root)
+  again.focus({ preventScroll: true })
+  // Rows are sorted by what they're up to, so it may have moved out of its list's view.
+  again.scrollIntoView({ block: 'nearest' })
 }
 
 /**
  * Redraw a panel without losing the keyboard's place in it. Panels are drawn anew as HTML whenever
- * a scan changes something, which would drop the focus to the page every few seconds.
+ * a scan changes something, which would drop the focus to the page every few seconds, and send the
+ * panel's scrolling lists (`lists`, as selectors) back to their tops.
  */
-export function keepFocus(root, draw) {
+export function keepFocus(root, draw, lists = []) {
   const key = focusedKey(root)
+  const tops = lists.map((s) => root.querySelector(s)?.scrollTop || 0)
   draw()
+  lists.forEach((s, i) => {
+    const list = tops[i] && root.querySelector(s)
+    if (list) list.scrollTop = tops[i]
+  })
   focusKey(root, key)
 }
 

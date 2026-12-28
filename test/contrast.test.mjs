@@ -39,13 +39,19 @@ const [r, g, b, alpha] = variable('--panel').match(/[\d.]+/g).map(Number)
 const panel = over([r, g, b], alpha, [255, 255, 255])
 
 test('every count in the sidebar can be read on its tile', () => {
-  const tile = over([255, 255, 255], 0.04, panel)
+  for (const state of ['.counts button', '.counts button:hover']) {
+    const fill = css.slice(css.indexOf(`\n${state} {`)).match(/background: rgba\(255, 255, 255, ([\d.]+)\)/)
+    readableOn(over([255, 255, 255], Number(fill[1]), panel), state)
+  }
+})
+
+function readableOn(tile, state) {
   for (const k of ['working', 'waiting', 'blocked', 'done', 'openPrs', 'openIssues']) {
     const c = contrast(colour(rule(`.counts .${k} .n`, 'color')), tile)
-    assert.ok(c >= AA, `${k}: ${c.toFixed(2)}`)
+    assert.ok(c >= AA, `${state}, ${k}: ${c.toFixed(2)}`)
   }
-  for (const v of ['--text', '--muted']) assert.ok(contrast(colour(`var(${v})`), tile) >= AA, v)
-})
+  for (const v of ['--text', '--muted']) assert.ok(contrast(colour(`var(${v})`), tile) >= AA, `${state}, ${v}`)
+}
 
 test('every filled badge can be read', () => {
   const badges = ['working', 'waiting', 'blocked', 'done', 'open-pr', 'open-issue'].map((k) => `.repo .badges .${k}`)

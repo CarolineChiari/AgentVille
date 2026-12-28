@@ -1,6 +1,6 @@
 // The sidebar, the settings and help sheets, and the hint. Plain DOM with event delegation; it is
 // re-rendered from `village` whenever the scan or the selection changes, never per frame.
-import { esc, ago, focusKey, focusedKey, keepFocus, letGo } from './dom.js'
+import { esc, ago, controlKey, focusKey, focusPanel, keepFocus, letGo } from './dom.js'
 import { ACCENTS, PALETTE as P } from '../render/sprites/palette.js'
 import { formatHour } from '../render/daynight.js'
 import { STATUS_LABEL, needsInputLabel } from '../sim/status.js'
@@ -91,7 +91,7 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
   // A repo's groups folded away in its panel, as `<repo>/<group id>`: a group id can't hold a slash.
   const foldedGroups = new Set()
   let sheetMode = null
-  let openedFrom = '' // the sidebar control a sheet was opened from, to go back to once it shuts
+  let opener = null // the control a sheet was opened from, to go back to once it shuts; see openerOf
   let drawnPlot = null // the plot whose panel the sidebar last drew
   let stale = false
   // The post mortem open in its space: '' for the newest, PM_NONE once that one is folded shut.
@@ -129,8 +129,9 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
     const title = pageTitle(counts, session())
     if (document.title !== title) document.title = title
 
-    // Drawn anew, a list goes back to its top; that would hide the row the keyboard is on.
-    const scrolled = ['.list', sel === drawnPlot && '.threads'].filter(Boolean).map((s) => [s, side.querySelector(s)?.scrollTop || 0])
+    // Another repo's panel has the same buttons: let go of this one's, or Enter would hide the wrong repo.
+    const samePlot = sel === drawnPlot
+    if (sel && !samePlot && side.querySelector('.detail')?.contains(document.activeElement)) document.activeElement.blur()
     drawnPlot = sel
     const html = `
       <div class="brand"><h1>AgentVille</h1><button class="btn primary new" data-act="newAny" title="Start a new session (C)">+ New session</button></div>
@@ -154,8 +155,7 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
         ${release.newer ? `<button class="update" data-act="update" title="${esc(`You are running ${release.current}. Open the release notes.`)}">${esc(release.latest)} available</button>` : ''}
         <span>${village.demo ? 'Demo' : village.harnesses.filter((h) => h.detected).map((h) => esc(h.name)).join(', ') || 'No harness found'}</span>
       </div>`
-    keepFocus(side, () => { side.innerHTML = html })
-    for (const [s, top] of scrolled) if (top && side.querySelector(s)) side.querySelector(s).scrollTop = top
+    keepFocus(side, () => { side.innerHTML = html }, samePlot ? ['.list', '.threads'] : ['.list'])
     // The foreman's sheet follows his round as it goes, and the post mortems theirs; the others only
     // change when you change them.
     if (sheetMode === 'foreman' || sheetMode === 'postmortem') renderSheet()
@@ -530,10 +530,23 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
     }
   }
 
+  /**
+   * The focused control, wherever in the HUD it is, and what its panel is about: by the time the
+   * sheet shuts the panel may have been redrawn, or have moved on to another repo or villager.
+   */
+  function openerOf(el) {
+    const panel = [...root.children].find((c) => c !== el && c.contains(el))
+    const key = panel && controlKey(el)
+    if (!key) return null
+    const about = el.closest('.detail') ? () => village.selectedPlot : el.closest('.card') ? () => village.selected : () => null
+    const was = about()
+    return { panel, key, still: () => about() === was }
+  }
+
   function showSheet(mode) {
     if (mode === 'tour') tourStep = 0
     const inSheet = sheet.contains(document.activeElement)
-    if (!inSheet) openedFrom = focusedKey(side)
+    if (!inSheet) opener = openerOf(document.activeElement)
     sheetMode = sheetMode === mode ? null : mode
     sheet.hidden = !sheetMode
     if (sheetMode) {
@@ -541,7 +554,8 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
       if (!inSheet) sheet.focus({ preventScroll: true })
     } else if (inSheet) {
       document.activeElement?.blur?.() // a hidden control can hold on to the focus for a frame
-      focusKey(side, openedFrom)
+      if (opener?.still()) focusKey(opener.panel, opener.key)
+      else if (opener) focusPanel(opener.panel)
     }
   }
 

@@ -20,14 +20,22 @@ function page(t, { keyboard = true } = {}) {
     matches: (s) => (s === ':focus-visible' ? keyboard : true),
     focus() { doc.activeElement = this },
     blur() { doc.activeElement = body },
+    scrollIntoView() { this.shown = true },
   })
   const root = {
     controls: [],
     contains(el) { return this.controls.includes(el) },
     querySelectorAll() { return this.controls },
-    focus() { doc.activeElement = root },
+    // As a real div does: no tabindex, no focus.
+    attrs: {},
+    hasAttribute(k) { return k in this.attrs },
+    setAttribute(k, v) { this.attrs[k] = v },
+    list: { scrollTop: 0 },
+    querySelector() { return this.list },
+    focus() { if ('tabindex' in this.attrs) doc.activeElement = root },
     draw(...sets) {
       if (root.controls.includes(doc.activeElement)) doc.activeElement = body // removed from the page
+      root.list = { scrollTop: 0 }
       root.controls = sets.map((d) => control(d))
     },
   }
@@ -47,6 +55,15 @@ test('a redraw keeps the keyboard on the control it was on, wherever that has mo
   root.controls[1].focus()
   keepFocus(root, () => root.draw({ act: 'thread', id: 'b' }, { act: 'thread', id: 'a' }))
   assert.equal(doc.activeElement, root.controls[0])
+  assert.equal(root.controls[0].shown, true)
+})
+
+test('a redraw leaves a scrolling list where the reader had it', (t) => {
+  const { root } = page(t)
+  root.draw({ act: 'thread', id: 'a' })
+  root.list.scrollTop = 40
+  keepFocus(root, () => root.draw({ act: 'thread', id: 'a' }), ['.threads'])
+  assert.equal(root.list.scrollTop, 40)
 })
 
 test('a control that is gone leaves the focus on its panel, and one the mouse clicked lets go', (t) => {
