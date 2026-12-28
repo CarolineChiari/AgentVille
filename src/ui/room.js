@@ -1,7 +1,7 @@
 // The one strip of DOM in a room. Everything about the work is written on the board on the wall;
 // what is left is the handful of things a room can't do for itself — opening the thread in the
 // editor, its conversation, and a way out for anyone who doesn't think to click the door.
-import { esc, openLabel } from './dom.js'
+import { esc, keepFocus, openLabel } from './dom.js'
 import { STATUS_LABEL, needsInputLabel } from '../sim/status.js'
 
 export function createRoomPanel(root, village, { onTranscript = () => {} } = {}) {
@@ -47,7 +47,7 @@ export function createRoomPanel(root, village, { onTranscript = () => {} } = {})
       const next = `${id}|${t?.status}|${t?.needsInput}|${t?.canOpen}|${village.settings.openIn}`
       if (next !== key) {
         key = next
-        paint()
+        keepFocus(bar, paint)
       }
       bar.hidden = false
     },

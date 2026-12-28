@@ -26,7 +26,7 @@ import { createHacker } from './ui/hacker.js'
 import { SHOW_CHANNEL, comboOf } from './sim/hacker.js'
 import { FAKE_REPOS } from './sim/hacker-text.js'
 import { VILLAGER_NAMES } from './sim/names.js'
-import { DRAG_THRESHOLD, heading, isClick, isDrag, isMoveKey, pansCamera } from './ui/move.js'
+import { DRAG_THRESHOLD, heading, isClick, isDrag, isMoveKey, pansCamera, pressesControl } from './ui/move.js'
 import { roomFrame } from './sim/room.js'
 import { FOREMAN_ID } from './sim/foreman.js'
 import { todayOf } from './sim/calendar.js'
@@ -462,6 +462,7 @@ addEventListener('keydown', (e) => {
     return
   }
   if (e.target.closest?.('input, select, textarea')) return
+  if (pressesControl(e)) return
   // Ctrl on Windows, where the OS keeps the Windows key's shortcuts for itself.
   if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
     toggleUi()

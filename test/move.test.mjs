@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { heading, isClick, isDrag, isMoveKey, pansCamera } from '../src/ui/move.js'
+import { heading, isClick, isDrag, isMoveKey, pansCamera, pressesControl } from '../src/ui/move.js'
 
 test('WASD and the arrows are movement keys, by physical key', () => {
   for (const code of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight']) {
@@ -52,4 +52,13 @@ test('a press in a room is still a press: it just doesn’t move the camera', ()
   assert.equal(isClick({ x: 0, y: 0, dragging: false }), true)
   assert.equal(isDrag(null, 0, 0), false)
   assert.equal(isClick(null), false)
+})
+
+test('Enter presses the button the keyboard is on, and is a shortcut everywhere else', () => {
+  const on = (keyboard) => ({ closest: (s) => (/button/.test(s) ? { matches: () => keyboard } : null) })
+  assert.equal(pressesControl({ key: 'Enter', target: on(true) }), true)
+  assert.equal(pressesControl({ key: 'Enter', target: on(false) }), false) // the mouse left it there
+  assert.equal(pressesControl({ key: 'n', target: on(true) }), false)
+  assert.equal(pressesControl({ key: 'Enter', target: { closest: () => null } }), false)
+  assert.equal(pressesControl({ key: 'Enter', target: globalThis }), false) // the window itself
 })

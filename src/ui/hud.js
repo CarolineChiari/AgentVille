@@ -1,6 +1,6 @@
 // The sidebar, the settings and help sheets, and the hint. Plain DOM with event delegation; it is
 // re-rendered from `village` whenever the scan or the selection changes, never per frame.
-import { esc, ago } from './dom.js'
+import { esc, ago, controlKey, focusKey, focusPanel, keepFocus, letGo } from './dom.js'
 import { ACCENTS, PALETTE as P } from '../render/sprites/palette.js'
 import { formatHour } from '../render/daynight.js'
 import { STATUS_LABEL, needsInputLabel } from '../sim/status.js'
@@ -77,6 +77,8 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
   const sheet = document.createElement('div')
   sheet.className = 'sheet'
   sheet.hidden = true
+  sheet.setAttribute('role', 'dialog')
+  sheet.tabIndex = -1 // takes the focus when it opens, so the next Tab is its first control
   const hint = document.createElement('div')
   hint.className = 'hint'
   // Only seen while H has hidden the panels (see styles.css): hidden, nothing else says where they went.
@@ -89,6 +91,8 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
   // A repo's groups folded away in its panel, as `<repo>/<group id>`: a group id can't hold a slash.
   const foldedGroups = new Set()
   let sheetMode = null
+  let opener = null // the control a sheet was opened from, to go back to once it shuts; see openerOf
+  let drawnPlot = null // the plot whose panel the sidebar last drew
   let stale = false
   // The post mortem open in its space: '' for the newest, PM_NONE once that one is folded shut.
   let pmShown = ''
@@ -125,7 +129,11 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
     const title = pageTitle(counts, session())
     if (document.title !== title) document.title = title
 
-    side.innerHTML = `
+    // Another repo's panel has the same buttons: let go of this one's, or Enter would hide the wrong repo.
+    const samePlot = sel === drawnPlot
+    if (sel && !samePlot && side.querySelector('.detail')?.contains(document.activeElement)) document.activeElement.blur()
+    drawnPlot = sel
+    const html = `
       <div class="brand"><h1>AgentVille</h1><button class="btn primary new" data-act="newAny" title="Start a new session (C)">+ New session</button></div>
       <div class="brand-sub"><span class="sub">${total} villager${total === 1 ? '' : 's'} · ${bloomed} ${bloomed === 1 ? words.one : words.many}</span></div>
       <div class="counts">${COUNT_KEYS.map(([k, l]) => `<button class="${k}" data-act="status" data-status="${k}" title="${esc(STATUS_LABEL[k] || COUNT_TITLE[k] || l)}"><span class="n">${counts[k] || 0}</span><span class="l">${l}</span></button>`).join('')}</div>
@@ -147,6 +155,7 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
         ${release.newer ? `<button class="update" data-act="update" title="${esc(`You are running ${release.current}. Open the release notes.`)}">${esc(release.latest)} available</button>` : ''}
         <span>${village.demo ? 'Demo' : village.harnesses.filter((h) => h.detected).map((h) => esc(h.name)).join(', ') || 'No harness found'}</span>
       </div>`
+    keepFocus(side, () => { side.innerHTML = html }, samePlot ? ['.list', '.threads'] : ['.list'])
     // The foreman's sheet follows his round as it goes, and the post mortems theirs; the others only
     // change when you change them.
     if (sheetMode === 'foreman' || sheetMode === 'postmortem') renderSheet()
@@ -161,7 +170,7 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
 
   function section(key, title, body, n) {
     if (!n) return ''
-    return `<h3><button class="foot-toggle" data-act="toggle" data-key="${key}" style="all:unset;cursor:pointer">${open[key] ? '▾' : '▸'} ${title}</button></h3>${open[key] ? body : ''}`
+    return `<h3><button class="section-toggle" data-act="toggle" data-key="${key}" aria-expanded="${open[key]}">${open[key] ? '▾' : '▸'} ${title}</button></h3>${open[key] ? body : ''}`
   }
 
   function repoRow(r, selected) {
@@ -183,7 +192,7 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
   function detail(r) {
     const words = finishedWords(village.lookOf(r.name).theme)
     return `<div class="detail">
-      <div class="title"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:${ACCENTS[r.accent % ACCENTS.length]}"></span><b>${esc(r.name)}</b><button class="btn" data-act="closeRepo" title="Close (Esc)">✕</button></div>
+      <div class="title"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:${ACCENTS[r.accent % ACCENTS.length]}"></span><b>${esc(r.name)}</b><button class="btn" data-act="closeRepo" title="Close (Esc)" aria-label="Close">✕</button></div>
       <div class="path" title="${esc(r.path)}">${esc(r.path)}</div>
       <div class="actions">
         <button class="btn primary" data-act="new">New session<kbd>C</kbd></button>
@@ -452,23 +461,10 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
       <div class="actions"><button class="btn" data-act="closeSheet">Close</button></div>`
   }
 
-  /**
-   * What a control in the sheet is, to find it again once the sheet is drawn anew: a redraw while
-   * a box is being ticked or a row opened by keyboard would otherwise drop the focus to the page.
-   */
-  const FOCUS_KEYS = ['act', 'set', 'id', 'key', 'pm', 'holiday']
-  const focusKey = (el) => {
-    if (!el || el === sheet || !sheet.contains(el)) return ''
-    const key = FOCUS_KEYS.map((k) => el.dataset?.[k] ?? '')
-    return key.some(Boolean) ? key.join('\u0000') : ''
-  }
-
+  /** Drawn anew while a box is being ticked or a row opened by keyboard, it keeps the focus there. */
   function renderSheet() {
-    const was = focusKey(document.activeElement)
-    draw()
-    if (!was) return
-    const again = [...sheet.querySelectorAll('button, input, select')].find((el) => focusKey(el) === was)
-    again?.focus({ preventScroll: true })
+    keepFocus(sheet, draw)
+    sheet.setAttribute('aria-label', sheet.querySelector('h2')?.textContent || '')
   }
 
   function draw() {
@@ -534,11 +530,33 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
     }
   }
 
+  /**
+   * The focused control, wherever in the HUD it is, and what its panel is about: by the time the
+   * sheet shuts the panel may have been redrawn, or have moved on to another repo or villager.
+   */
+  function openerOf(el) {
+    const panel = [...root.children].find((c) => c !== el && c.contains(el))
+    const key = panel && controlKey(el)
+    if (!key) return null
+    const about = el.closest('.detail') ? () => village.selectedPlot : el.closest('.card') ? () => village.selected : () => null
+    const was = about()
+    return { panel, key, still: () => about() === was }
+  }
+
   function showSheet(mode) {
     if (mode === 'tour') tourStep = 0
+    const inSheet = sheet.contains(document.activeElement)
+    if (!inSheet) opener = openerOf(document.activeElement)
     sheetMode = sheetMode === mode ? null : mode
     sheet.hidden = !sheetMode
-    if (sheetMode) renderSheet()
+    if (sheetMode) {
+      renderSheet()
+      if (!inSheet) sheet.focus({ preventScroll: true })
+    } else if (inSheet) {
+      document.activeElement?.blur?.() // a hidden control can hold on to the focus for a frame
+      if (opener?.still()) focusKey(opener.panel, opener.key)
+      else if (opener) focusPanel(opener.panel)
+    }
   }
 
   side.addEventListener('click', (e) => {
@@ -667,6 +685,14 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
     renderSheet()
   })
 
+  // The village's own Esc leaves boxes and pickers alone, and the settings are nothing but those.
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !e.target.matches('input, select')) return
+    e.preventDefault()
+    e.stopPropagation()
+    showSheet(sheetMode)
+  })
+
   // The place is committed when the box is left, not on every key, which would re-draw the sheet under the cursor.
   sheet.addEventListener('change', (e) => {
     if (e.target.dataset.set !== 'place') return
@@ -677,10 +703,11 @@ export function createHud(root, { village, settings, onSettings, onFly, session 
   side.addEventListener('change', (e) => {
     const { look: lookName, spot: spotName } = e.target.dataset || {}
     if (lookName === undefined && spotName === undefined) return
-    e.target.blur()
-    if (spotName !== undefined) return village.setSpot(spotName, e.target.value || null)
-    const [theme, sub] = e.target.value.split('/')
-    village.setLook(lookName, e.target.value ? { theme, sub } : null)
+    letGo(side, e.target, () => {
+      if (spotName !== undefined) return village.setSpot(spotName, e.target.value || null)
+      const [theme, sub] = e.target.value.split('/')
+      village.setLook(lookName, e.target.value ? { theme, sub } : null)
+    })
   })
   side.addEventListener('focusout', (e) => {
     if (stale && e.target.tagName === 'SELECT') requestAnimationFrame(render)

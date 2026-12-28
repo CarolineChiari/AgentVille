@@ -1,6 +1,6 @@
 // The transcript panel: a thread's conversation, read from its transcript on disk. Refreshes
 // itself while anything is moving, and keeps you at the bottom only if you were already there.
-import { esc, ago, openLabel, agentName } from './dom.js'
+import { esc, ago, openLabel, agentName, keepFocus } from './dom.js'
 import { STATUS_LABEL } from '../sim/status.js'
 import { splitMatches, toMarkdown } from './transcript-search.js'
 
@@ -226,7 +226,7 @@ export function createTranscript(root, village) {
     return `<div style="min-width:0;flex:1"><b title="${esc(t.title)}">${esc(t.title)}</b>
         <span class="t-sub">${esc(t.project)}${t.status ? ` · ${esc(STATUS_LABEL[t.status] || '')}` : ''} · ${ago(t.lastActivityAt)}</span></div>
       <button class="btn primary" data-act="open" ${t.canOpen ? '' : 'disabled'}>${esc(openLabel(t, village.settings.openIn))}</button>
-      <button class="btn" data-act="close" title="Close (T)">✕</button>`
+      <button class="btn" data-act="close" title="Close (T)" aria-label="Close">✕</button>`
   }
 
   function message(m, who, key) {
@@ -268,7 +268,7 @@ export function createTranscript(root, village) {
     const headHtml = header(t)
     if (headHtml !== lastHead) {
       lastHead = headHtml
-      head.innerHTML = headHtml
+      keepFocus(head, () => { head.innerHTML = headHtml })
     }
     const listHtml = body(r, t)
     const changed = listHtml !== lastList
